@@ -1,0 +1,346 @@
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.1.0/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.1.0/500.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.1.0/700.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.1.0/800.css");
+
+:root {
+    /* لوحة التصميم 1220×822 وحدة، تتمدد مع حجم الشاشة */
+    --u: min(calc(100vw / 1220), calc(100vh / 822));
+    --ink: #1f1f1f;
+    --muted: #666;
+    --line: #ececec;
+    /* أرقام التصميم: غيّرها لأرقامك الحقيقية */
+    --work: "[40]";
+    --services: "[4]";
+    --exp: "[9y+]";
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    width: calc(1220 * var(--u));
+    height: calc(822 * var(--u));
+    margin: calc((100vh - 822 * var(--u)) / 2) auto 0;
+    overflow: hidden;
+    background: #fff;
+    color: var(--ink);
+    font-family: Manrope, system-ui, sans-serif;
+}
+
+html {
+    background: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* ===== شريط التنقل ===== */
+nav {
+    font-size: calc(16 * var(--u));
+    font-weight: 500;
+}
+
+nav>* {
+    position: absolute;
+    top: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+    display: flex;
+    align-items: center;
+}
+
+nav .logo:first-child {
+    display: none;
+}
+
+nav .logo:nth-child(2) {
+    left: calc(50 * var(--u));
+    gap: calc(10 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / .05);
+    white-space: nowrap;
+}
+
+nav .logo:nth-child(2)::before {
+    content: "";
+    width: calc(11 * var(--u));
+    height: calc(11 * var(--u));
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+nav a::after {
+    margin-left: calc(8 * var(--u));
+    font-size: calc(13 * var(--u));
+    font-weight: 400;
+    color: #aaa;
+}
+
+nav a[href="work.html"] {
+    left: calc(364 * var(--u));
+}
+
+nav a[href="work.html"]::after {
+    content: var(--work);
+}
+
+nav a[href="services.html"] {
+    left: calc(518 * var(--u));
+    font-size: 0;
+}
+
+nav a[href="services.html"]::before {
+    content: "Service";
+    font-size: calc(16 * var(--u));
+}
+
+nav a[href="services.html"]::after {
+    content: var(--services);
+}
+
+nav a[href="experience.html"] {
+    left: calc(684 * var(--u));
+}
+
+nav a[href="experience.html"]::after {
+    content: var(--exp);
+}
+
+nav a[href="contact.html"] {
+    left: calc(890 * var(--u));
+}
+
+/* ===== الأزرار السوداء ===== */
+nav a[href^="mailto"],
+.job a {
+    justify-content: center;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 99px;
+    box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / .2);
+}
+
+nav a[href^="mailto"] {
+    left: calc(1036 * var(--u));
+    width: calc(134 * var(--u));
+    height: calc(44 * var(--u));
+    top: calc(32 * var(--u));
+}
+
+nav a[href^="mailto"]::after,
+.job a::after {
+    content: "↗";
+    margin-left: calc(10 * var(--u));
+    font-size: calc(18 * var(--u));
+    color: #fff;
+}
+
+/* ===== الاسم: النصف الأول مفرّغ والثاني ممتلئ ===== */
+h1 {
+    position: absolute;
+    top: calc(161 * var(--u));
+    left: calc(72 * var(--u));
+    width: calc(1100 * var(--u));
+    font-size: calc(164 * var(--u));
+    line-height: calc(200 * var(--u));
+    font-weight: 800;
+    letter-spacing: calc(2.5 * var(--u));
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: linear-gradient(90deg, transparent 54.5%, var(--ink) 54.5%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: calc(3.5 * var(--u)) var(--ink);
+}
+
+/* ===== النص على اليسار ===== */
+.job {
+    position: absolute;
+    left: calc(94 * var(--u));
+    top: calc(547 * var(--u));
+    width: calc(300 * var(--u));
+}
+
+.job h2 {
+    font-size: calc(31 * var(--u));
+    line-height: calc(38 * var(--u));
+    font-weight: 700;
+}
+
+.job p {
+    margin-top: calc(12 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: calc(22 * var(--u));
+    color: var(--muted);
+}
+
+.job a {
+    display: inline-flex;
+    align-items: center;
+    height: calc(44 * var(--u));
+    margin-top: calc(24 * var(--u));
+    padding: 0 calc(24 * var(--u));
+    font-size: calc(16 * var(--u));
+    font-weight: 500;
+}
+
+/* ===== الصورة: حواف دائرية وتكبير على الوجه والكتفين ===== */
+section.img {
+    position: absolute;
+    z-index: 1;
+    left: calc(402 * var(--u));
+    top: calc(350 * var(--u));
+    width: calc(420* var(--u));
+    height: calc(460 * var(--u));
+    overflow :hidden;
+    border-radius:70% ;
+}
+
+section.img img {
+    position: absolute;
+    width: calc(912 * var(--u));
+    max-width: none;
+    left: calc(-250 * var(--u));
+    top: calc(-420 * var(--u));
+    filter: saturate(.6);
+}
+
+/* ===== أزرار التواصل ===== */
+.my-social-media {
+    position: absolute;
+    right: calc(70 * var(--u));
+    top: calc(548 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(23 * var(--u));
+}
+
+.my-social-media a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(10 * var(--u));
+    min-width: calc(130 * var(--u));
+    height: calc(44 * var(--u));
+    padding: 0 calc(16 * var(--u));
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: #fff;
+    font-size: calc(16 * var(--u));
+    font-weight: 500;
+}
+
+.my-social-media a::before {
+    content: "";
+    width: calc(17 * var(--u));
+    height: calc(17 * var(--u));
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+a[href*="linkedin"] {
+    --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.1M11 17v-7M11 13c0-4 6-4 6 0v4"/></svg>');
+}
+
+a[href*="github"] {
+    --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.600.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.200.8a7.6 7.6 0 0 1 4 0c1.500-1 2.200-.8 2.200-.8.4 1.1.2 1.900.1 2.100.5.6.8 1.3.8 2.1 0 3.1-1.9 3.700-3.6 3.900.3.300.5.7.5 1.500v2.200c0 .2.1.500.6.4A8 8 0 0 0 8 0z"/></svg>');
+}
+
+a[href*="x.com"] {
+    --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.2 2h3.3l-7.2 8.3L23 22h-6.8l-5.2-6.800L4.9 22H1.600l7.7-8.800L1 2h6.900l4.8 6.200zm-1.2 18h1.800L7.1 3.900H5.100z"/></svg>');
+}
+
+a[href*="instagram"] {
+    --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.500"/><path d="M17.500 6.500h.1"/></svg>');
+}
+
+/* ===== الموبايل والشاشات العمودية ===== */
+@media (max-width: 800px),
+(orientation: portrait) {
+    :root {
+        --u: min(calc(100vw / 500), 1.2px);
+    }
+
+    body {
+        width: auto;
+        height: auto;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    nav,
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    nav>*,
+    nav a[href],
+    nav .logo:nth-child(2),
+    h1,
+    .job,
+    section.img,
+    .my-social-media {
+        position: relative;
+        inset: auto;
+    }
+
+    h1 {
+        width: max-content;
+        margin-top: 20px;
+        font-size: 13vw;
+        line-height: 1.6;
+        letter-spacing: 0;
+        -webkit-text-stroke-width: 1.5px;
+    }
+
+    section.img {
+        flex-shrink: 0;
+    }
+
+    .job {
+        width: 100%;
+        max-width: 420px;
+        margin: 24px 0;
+        text-align: center;
+    }
+
+    .my-social-media {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
