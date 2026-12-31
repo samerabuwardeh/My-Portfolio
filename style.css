@@ -578,10 +578,11 @@ body:has(.about-intro) main {
 
     .about-intro {
         max-width: 480px;
-        text-align: center;
+        text-align: left;
     }
 
     .about-intro h1 {
+        text-align: center;
         margin: 0 0 14px;
         font-size: 26px;
         line-height: 1.3;
