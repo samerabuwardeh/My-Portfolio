@@ -65,11 +65,11 @@ nav>* {
     align-items: center;
 }
 
-nav .logo:first-child {
+nav .Available:first-child {
     display: none;
 }
 
-nav .logo:nth-child(2) {
+nav .Available:nth-child(2) {
     left: calc(50 * var(--u));
     gap: calc(10 * var(--u));
     padding: 0 calc(14 * var(--u));
@@ -79,7 +79,7 @@ nav .logo:nth-child(2) {
     white-space: nowrap;
 }
 
-nav .logo:nth-child(2)::before {
+nav .Available:nth-child(2)::before {
     content: "";
     width: calc(11 * var(--u));
     height: calc(11 * var(--u));
@@ -309,7 +309,7 @@ a[href*="instagram"] {
 
     nav>*,
     nav a[href],
-    nav .logo:nth-child(2),
+    nav .Available:nth-child(2),
     h1,
     .job,
     section.img,
