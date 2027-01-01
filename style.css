@@ -52,8 +52,14 @@ a:focus-visible {
 
 /* ===== شريط التنقل ===== */
 nav {
+    position: relative;
+    z-index: 10;
     font-size: calc(16 * var(--u));
     font-weight: 500;
+}
+
+nav a {
+    cursor: pointer;
 }
 
 nav>* {
@@ -93,33 +99,33 @@ nav a::after {
     color: #aaa;
 }
 
-nav a[href="projects.html"] {
+nav a[href="#projects"] {
     left: calc(364 * var(--u));
 }
 
-nav a[href="projects.html"]::after {
+nav a[href="#projects"]::after {
     content: var(--projects);
 }
 
-nav a[href="Skills.html"] {
+nav a[href="#skills"] {
     left: calc(530 * var(--u));
     font-size: 0;
 }
 
-nav a[href="Skills.html"]::before {
+nav a[href="#skills"]::before {
     content: "Skills";
     font-size: calc(16 * var(--u));
 }
 
-nav a[href="Skills.html"]::after {
+nav a[href="#skills"]::after {
     content: var(--Skills);
 }
 
-nav a[href="About_Me.html"] {
+nav a[href="#about"] {
     left: calc(680 * var(--u));
 }
 
-nav a[href="index.html"] {
+nav a[href="#contact"] {
     left: calc(860 * var(--u));
 }
 
@@ -419,6 +425,10 @@ nav a:active,
     صفحة About Me
     الصورة يسار، المسمى والفقرات يمين، والجدول تحتهما
    ===================================================== */
+.main_2{
+    margin-top: calc(40 * var(--u));
+    margin-bottom: auto;
+}
 body:has(.about-intro) {
     height: auto;
     min-height: 100vh;
@@ -438,6 +448,12 @@ body:has(.about-intro) main {
     align-items: center;
     gap: calc(36 * var(--u)) calc(70 * var(--u));
     padding: calc(124 * var(--u)) calc(72 * var(--u)) calc(40 * var(--u));
+}
+
+/* Reserve the first section's full screen so the About section starts below it. */
+body:has(.about-intro) .main_1 {
+    position: relative;
+    min-height: calc(822 * var(--u));
 }
 
 /* الصورة الدائرية */
@@ -569,6 +585,10 @@ body:has(.about-intro) main {
         display: flex;
         padding: 24px 0;
         gap: 24px;
+    }
+
+    body:has(.about-intro) .main_1 {
+        min-height: 0;
     }
 
     .about-photo {
