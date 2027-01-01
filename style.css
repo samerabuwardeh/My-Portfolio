@@ -125,7 +125,7 @@ nav a[href="#about"] {
     left: calc(680 * var(--u));
 }
 
-nav a[href="#contact"] {
+nav a[href="#Home"] {
     left: calc(860 * var(--u));
 }
 
